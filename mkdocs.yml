@@ -1,0 +1,74 @@
+site_name: Datacore S3 Helpers and Tools
+site_description: Documentation for Helpers for S requests or SCP alike python requests helpers (multipart get)
+
+
+site_url: https://github.com/violetina/datacore-s3-helpers-and-tools
+repo_url: https://github.com/violetina/datacore-s3-helpers-and-tools
+repo_name: violetina/datacore-s3-helpers-and-tools
+
+docs_dir: docs
+
+theme:
+  name: materialx
+  logo: assets/logo.svg
+  features:
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+  - monorepo
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: false
+  - mermaid2
+  - glightbox
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.snippets:
+      base_path:
+        - docs
+        - .
+  - pymdownx.inlinehilite
+  #- pymdownx.tabbed:
+  #    alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:mermaid2.fence_mermaid_custom
+
+  - mkdocs_graphviz:
+      priority: 96
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js
+  # This allows Mermaid to render correctly in the browser
+  - https://unpkg.com/mermaid/dist/mermaid.min.js
+
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Workflow poc: workflow.md
+  - Makefile targets: makefile-targets.md
+  - Troubleshooting: troubleshooting.md
+  - Tools:
+      - datacore_tools: '!include ./src/datacore_tools/mkdocs.yml'
+      - project-tool/helpers.log_io_load.md
+      - project-tool/helpers.refresh_tokens.md
+      - project-tool/main.md
+      - project-tool/swarm_requests.md

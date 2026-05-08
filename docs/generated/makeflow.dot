@@ -1,0 +1,13 @@
+digraph G {
+n2 [label="all", color="red"];
+n6 [label="demo", color="red"];
+n5 [label="docs", color="red"];
+n3 [label="install", color="red"];
+n7 [label="simple-test", color="red"];
+n4 [label="venv", color="red"];
+n6 -> n2 ; 
+n5 -> n2 ; 
+n3 -> n2 ; 
+n7 -> n2 ; 
+n4 -> n3 ; 
+}
